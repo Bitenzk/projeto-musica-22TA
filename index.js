@@ -67,3 +67,33 @@ app.post("/cadastrar", (request, response) => {
       response.json({ mensagem: "Música apagada com sucesso!" });
     });
   });
+
+  app.get("/musica/:id", (request, response) => {
+    const { id } = request.params
+
+    const comandoSelect = "SELECT * FROM musica_vitorbitencourt WHERE id = ?"
+
+    sql.query(comandoSelect, [id], (error, data) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json(data[0])
+    })
+})
+app.put("/editar/:id", (request, response) => {
+    const { id } = request.params;
+    const { titulo, artista, genero, ano, duracao } = request.body;
+  
+    const comandoUpdate = "UPDATE musica_vitorbitencourt SET titulo = ?, artista = ?, genero = ?, ano = ?, duracao = ? WHERE id = ?";
+  
+    sql.query(comandoUpdate, [titulo, artista, genero, ano, duracao, id], (error) => {
+      if (error) {
+        console.log(error);
+        return response.status(500).json({ mensagem: "Erro ao alterar a música." });
+      }
+  
+      response.json({ mensagem: "Música alterada com sucesso!" });
+    });
+  });
