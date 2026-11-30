@@ -53,3 +53,17 @@ app.post("/cadastrar", (request, response) => {
       response.status(201).json({ mensagem: "Música cadastrada com sucesso!" });
     });
   });
+  app.delete("/apagar/:id", (request, response) => {
+    const { id } = request.params;
+  
+    const comandoDelete = "DELETE FROM musica_vitorbitencourt WHERE id = ?";
+  
+    sql.query(comandoDelete, [id], (error) => {
+      if (error) {
+        console.log(error);
+        return response.status(500).json({ mensagem: "Erro ao apagar a música." });
+      }
+  
+      response.json({ mensagem: "Música apagada com sucesso!" });
+    });
+  });
