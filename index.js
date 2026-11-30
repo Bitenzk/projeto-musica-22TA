@@ -16,7 +16,7 @@ const sql = mysql2.createPool({
 })
 
 app.get("/", (request, response) => {
-    const comandoSelect = "SELECT * FROM musicas_vitorbitencourt"
+    const comandoSelect = "SELECT * FROM musica_vitorbitencourt"
     sql.query(comandoSelect, (error, data) => { 
         if(error){
             console.log(error)
@@ -35,3 +35,21 @@ function mensagem(){
 }
 
 export default app
+
+app.post("/cadastrar", (request, response) => {
+    const { titulo, artista, genero, ano, duracao } = request.body;
+  
+   
+    const comandoInsert = "INSERT INTO musica_vitorbitencourt (titulo, artista, genero, ano, duracao) VALUES (?, ?, ?, ?, ?)";
+  
+    
+    sql.query(comandoInsert, [titulo, artista, genero, ano, duracao], (error) => {
+      
+      
+      if (error) {
+        console.log(error);
+        return response.status(500).json({ mensagem: "Erro ao cadastrar a música." }); 
+      }
+      response.status(201).json({ mensagem: "Música cadastrada com sucesso!" });
+    });
+  });
